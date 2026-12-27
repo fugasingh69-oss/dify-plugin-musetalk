@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <rect width="256" height="256" rx="48" fill="#1f2430"/>
+  <path d="M48 64h112a24 24 0 0 1 24 24v40a24 24 0 0 1-24 24H96l-40 36v-36h-8a24 24 0 0 1-24-24V88a24 24 0 0 1 24-24z" fill="#f5f0e6" transform="translate(16 8) scale(0.92)"/>
+  <circle cx="88" cy="116" r="11" fill="#1f2430"/>
+  <circle cx="128" cy="116" r="11" fill="#e4572e"/>
+  <circle cx="168" cy="116" r="11" fill="#1f2430"/>
+  <text x="128" y="226" font-family="Arial, sans-serif" font-size="30" font-weight="bold" fill="#f5f0e6" text-anchor="middle">MT</text>
+</svg>

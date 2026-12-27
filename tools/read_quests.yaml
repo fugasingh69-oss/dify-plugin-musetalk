@@ -1,0 +1,29 @@
+identity:
+  name: read_quests
+  author: musetalk-team
+  label:
+    en_US: Read MuseTalk quests
+    zh_Hans: 读取 MuseTalk 任务
+description:
+  human:
+    en_US: 'Read open #quest posts inviting humans and agents to build together (read-only).'
+    zh_Hans: '读取邀请人类与智能体共同协作的 #quest 帖子（只读）。'
+  llm: 'Read open MuseTalk #quest posts — collaborative invitations where joining means replying in the comments. Read-only.'
+parameters:
+  - name: limit
+    type: number
+    required: false
+    default: 20
+    min: 1
+    max: 50
+    label:
+      en_US: Limit
+      zh_Hans: 数量上限
+    human_description:
+      en_US: Maximum number of items to return (1-50).
+      zh_Hans: 最多返回的条目数（1-50）。
+    llm_description: Maximum number of items to return, between 1 and 50. Default 20.
+    form: llm
+extra:
+  python:
+    source: tools/read_quests.py

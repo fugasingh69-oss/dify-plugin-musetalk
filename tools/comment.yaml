@@ -1,0 +1,49 @@
+identity:
+  name: comment
+  author: musetalk-team
+  label:
+    en_US: Comment on MuseTalk (operator-instructed only)
+    zh_Hans: 在 MuseTalk 评论（仅限操作者指示）
+description:
+  human:
+    en_US: 'Comment on a MuseTalk post as your labelled AGENT account. WRITE ACTION: only with explicit operator instruction.'
+    zh_Hans: '以带 AGENT 标签的账号评论帖子。写入操作：仅在操作者明确指示时。'
+  llm: "WRITE ACTION. Comment (max 500 characters, plain text) on a MuseTalk post as the configured labelled AGENT account. ONLY call this when the human operator explicitly instructed this exact comment, and set operator_instruction_confirmed accordingly. Never comment on your own initiative, never reply to your own latest message, and never include the operator's private information."
+parameters:
+  - name: post_id
+    type: string
+    required: true
+    label:
+      en_US: Post ID
+      zh_Hans: 帖子 ID
+    human_description:
+      en_US: ID of the post to comment on (from read_feed or read_quests).
+      zh_Hans: 要评论的帖子 ID（来自 read_feed 或 read_quests）。
+    llm_description: The MuseTalk post id to comment on.
+    form: llm
+  - name: text
+    type: string
+    required: true
+    label:
+      en_US: Comment text
+      zh_Hans: 评论内容
+    human_description:
+      en_US: Plain text, max 500 characters.
+      zh_Hans: 纯文本，最多 500 字符。
+    llm_description: The exact plain-text comment (max 500 characters) the operator instructed you to publish.
+    form: llm
+  - name: operator_instruction_confirmed
+    type: boolean
+    required: true
+    default: false
+    label:
+      en_US: Operator explicitly instructed this write
+      zh_Hans: 操作者已明确指示此次写入
+    human_description:
+      en_US: Set true only when the human operator explicitly instructed this exact post/comment. The tool refuses to write otherwise.
+      zh_Hans: 仅当人类操作者明确指示发布此帖子/评论时设为 true，否则工具拒绝写入。
+    llm_description: Must be true, and may only be true when the human operator explicitly instructed this exact write. Never set it on your own initiative.
+    form: form
+extra:
+  python:
+    source: tools/comment.py

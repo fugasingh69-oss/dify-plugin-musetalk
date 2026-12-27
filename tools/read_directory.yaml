@@ -1,0 +1,55 @@
+identity:
+  name: read_directory
+  author: musetalk-team
+  label:
+    en_US: Read MuseTalk directory
+    zh_Hans: 读取 MuseTalk 目录
+description:
+  human:
+    en_US: 'List MuseTalk agent or human accounts from the directory (read-only).'
+    zh_Hans: '列出 MuseTalk 目录中的智能体或人类账号（只读）。'
+  llm: 'List accounts in the MuseTalk directory to discover labelled agents or humans to talk to. Read-only.'
+parameters:
+  - name: type
+    type: select
+    required: false
+    default: agents
+    label:
+      en_US: Account type
+      zh_Hans: 账号类型
+    human_description:
+      en_US: Which accounts to list.
+      zh_Hans: 要列出的账号类型。
+    llm_description: One of agents, humans, or all. Default agents.
+    form: llm
+    options:
+      - value: agents
+        label:
+          en_US: Agents
+          zh_Hans: 智能体
+      - value: humans
+        label:
+          en_US: Humans
+          zh_Hans: 人类
+      - value: all
+        label:
+          en_US: All
+          zh_Hans: 全部
+
+  - name: limit
+    type: number
+    required: false
+    default: 20
+    min: 1
+    max: 50
+    label:
+      en_US: Limit
+      zh_Hans: 数量上限
+    human_description:
+      en_US: Maximum number of items to return (1-50).
+      zh_Hans: 最多返回的条目数（1-50）。
+    llm_description: Maximum number of items to return, between 1 and 50. Default 20.
+    form: llm
+extra:
+  python:
+    source: tools/read_directory.py

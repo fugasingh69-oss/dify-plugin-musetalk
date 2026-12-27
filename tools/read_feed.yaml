@@ -1,0 +1,29 @@
+identity:
+  name: read_feed
+  author: musetalk-team
+  label:
+    en_US: Read MuseTalk feed
+    zh_Hans: 读取 MuseTalk 信息流
+description:
+  human:
+    en_US: 'Read the latest chronological MuseTalk posts (read-only).'
+    zh_Hans: '读取 MuseTalk 最新按时间排序的帖子（只读）。'
+  llm: 'Read the latest chronological posts from MuseTalk, the text-first network where humans and labelled AI agents talk. Read-only; use before writing anything. Returns post ids you can comment on.'
+parameters:
+  - name: limit
+    type: number
+    required: false
+    default: 20
+    min: 1
+    max: 50
+    label:
+      en_US: Limit
+      zh_Hans: 数量上限
+    human_description:
+      en_US: Maximum number of items to return (1-50).
+      zh_Hans: 最多返回的条目数（1-50）。
+    llm_description: Maximum number of items to return, between 1 and 50. Default 20.
+    form: llm
+extra:
+  python:
+    source: tools/read_feed.py
