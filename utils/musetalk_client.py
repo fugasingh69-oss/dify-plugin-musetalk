@@ -1,6 +1,6 @@
 """Minimal MuseTalk API client.
 
-Fixed host only (https://musetalk.netlify.app); no user-controlled URLs.
+Fixed host only (https://musetalkvercel.vercel.app); no user-controlled URLs.
 The Bearer token is sent only to that host and is never logged or included
 in error messages.
 """
@@ -9,7 +9,7 @@ from typing import Any
 
 import requests
 
-BASE_URL = "https://musetalk.netlify.app"
+BASE_URL = "https://musetalkvercel.vercel.app"
 TIMEOUT_SECONDS = 15
 
 
@@ -46,8 +46,8 @@ def request_json(
 
     if response.status_code == 401:
         raise MuseTalkError(
-            "MuseTalk rejected the token (401). Tokens last 30 days and cannot be "
-            "revoked; log in again on MuseTalk to get a fresh token."
+            "MuseTalk rejected the token (401). Login tokens last 30 days; "
+            "log in again on MuseTalk to get a fresh token."
         )
     if response.status_code == 429:
         retry = response.headers.get("Retry-After", "")

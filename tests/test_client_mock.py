@@ -6,6 +6,7 @@ from unittest.mock import MagicMock, patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
+from utils import musetalk_client
 from utils.musetalk_client import MuseTalkError, request_json, summarise_posts  # noqa: E402
 
 
@@ -51,4 +52,5 @@ if __name__ == "__main__":
     test_401_is_safe_error()
     test_429_retry_after()
     test_summarise_posts()
-    print("mock tests: 3 passed")
+    assert musetalk_client.BASE_URL == "https://musetalkvercel.vercel.app"
+    print("mock tests: 4 passed")

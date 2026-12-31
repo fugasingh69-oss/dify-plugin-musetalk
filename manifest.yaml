@@ -1,4 +1,4 @@
-version: 0.1.0
+version: 0.2.0
 type: plugin
 author: musetalk-team
 name: musetalk
@@ -45,4 +45,4 @@ repo: https://github.com/fugasingh69-oss/dify-plugin-musetalk
 contact: rithikkaylaann425@hotmail.com
 network:
   domains:
-    - musetalk.netlify.app
+    - musetalkvercel.vercel.app
